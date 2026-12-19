@@ -6,15 +6,15 @@ lang: zh
 wide: true
 release:
   repo: kanfu-panda/pdlc-skills
-  version: 1.7.0
-description: PDLC —— 给 Claude Code 加上"产品开发生命周期"工作流的开源插件。38 个标准化阶段、状态机、TDD 红灯强制门、阶段自检、自动修复仅一轮。把"软规范"升级为"硬契约"。MIT 开源。
+  version: 1.7.34
+description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code 插件：39 条命令覆盖 PRD → 设计 → TDD → 实现 → 评审 → 发布，每一步过没过看测试命令的退出码，不信 AI 说"做好了"。另有慢 SQL、EXPLAIN、死锁诊断与质量报告；Codex、Copilot、Cursor 等也能装。MIT 开源。
 ---
 
 <div class="hero-section">
     <div class="hero-content">
         <h1>PDLC</h1>
         <p>给 <strong>Claude Code</strong> 加上"产品开发生命周期"工作流的开源插件。</p>
-        <p>38 个标准化阶段，全部以斜杠命令暴露。每份产物落到磁盘、每个阶段更新状态机、实现前必须有失败的测试。让"软规范"变成"硬契约"。</p>
+        <p>39 个标准化阶段，全部以斜杠命令暴露。每份产物落到磁盘、每个阶段更新状态机、实现前必须有失败的测试，测试过没过看退出码，不看 AI 的自述。让"软规范"变成"硬契约"。</p>
         <div class="hero-links">
             <a href="https://github.com/kanfu-panda/pdlc-skills" class="cta-button">在 GitHub 查看 →</a>
             <a href="#install" class="github-link">查看安装</a>
@@ -57,7 +57,15 @@ description: PDLC —— 给 Claude Code 加上"产品开发生命周期"工作�
         </div>
         <div class="about-card">
             <h3>✅ 常设质量闸门</h3>
-            <p><code>/pdlc-test-setup</code> 把每条测试命令**真跑一遍**再写进配置——跑不通的留空并说明怎么补，绝不写没验证过的命令（一条猜错的命令会污染下游每个阶段的判定）。<code>/pdlc-quality</code> 据此出质量报告，同时给一份零依赖、能双击打开、可打印签字的 HTML。</p>
+            <p><code>/pdlc-test-setup</code> 把每条测试命令<strong>真跑一遍</strong>再写进配置——跑不通的留空并说明怎么补，绝不写没验证过的命令（一条猜错的命令会污染下游每个阶段的判定）。<code>/pdlc-quality</code> 据此出质量报告，同时给一份零依赖、能双击打开、可打印签字的 HTML。</p>
+        </div>
+        <div class="about-card">
+            <h3>🧾 过没过，退出码说了算</h3>
+            <p>每个阶段收尾都由自带的推进脚本亲自跑测试、覆盖率、lint，按真实退出码写进状态机。检查没过就不推进；实现阶段改了 TDD 写好的测试，也不推进。AI 说"全部通过"不算数。</p>
+        </div>
+        <div class="about-card">
+            <h3>🐢 性能与数据库</h3>
+            <p>TDD 为列表、批量接口写 SQL 条数断言，N+1 会让测试变红；慢查询日志按总耗时排出 Top N；EXPLAIN 点名全表扫描、关联列缺索引、扇出、列上套函数、深分页；死锁日志列出双方的语句与锁；迁移逐条对照安全清单。MySQL、MariaDB、PostgreSQL 通用，只读、不连库。</p>
         </div>
         <div class="about-card">
             <h3>🌐 不止 Claude Code 一个工具</h3>
@@ -90,7 +98,7 @@ description: PDLC —— 给 Claude Code 加上"产品开发生命周期"工作�
         <div class="post-card">
             <div class="post-content">
                 <h3>把老项目接入 PDLC</h3>
-                <p class="post-excerpt"><code>/pdlc-adopt</code> 扫描既有代码库，补齐缺失的规范与设计文档，搭好 PDLC 目录结构 —— 不重写你的代码。</p>
+                <p class="post-excerpt"><code>/pdlc-adopt scan</code> 先出一份健康检查报告（SQL 拼接、硬编码密码等，带文件和行号），<code>init</code> 再逆向生成基线文档、搭好 PDLC 目录 —— 不动你的代码。</p>
             </div>
         </div>
         <div class="post-card">
@@ -99,15 +107,39 @@ description: PDLC —— 给 Claude Code 加上"产品开发生命周期"工作�
                 <p class="post-excerpt"><code>/pdlc-retro</code> 把本期与历史状态机里的数据对比 —— "评审通过率下降"、"这一期 TDD 红灯被跳过"等趋势直接浮现。</p>
             </div>
         </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>接口慢、SQL 慢</h3>
+                <p class="post-excerpt"><code>/pdlc-perf 订单搜索 P95 降到 50ms</code> —— 先测基线，再逐项改、用同一条命令复测；EXPLAIN 的结论附 MySQL 和 PostgreSQL 各自的改法，报告写改前改后的实测数字。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>偶发超时、日志里有死锁</h3>
+                <p class="post-excerpt"><code>/pdlc-adopt scan --locks innodb-status.txt</code> —— 列出死锁双方的语句和锁、长事务、锁等待，看得出原因时给改法。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>上线前把关，然后发版</h3>
+                <p class="post-excerpt"><code>/pdlc-quality</code> 出覆盖率、核心流程 E2E、lint、性能预算的红绿表；<code>/pdlc-ship</code> 收齐评审通过的功能，写 CHANGELOG 和发布说明，打 tag 由人确认。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>不知道该用哪个命令</h3>
+                <p class="post-excerpt"><code>/pdlc-help 接口偶发超时</code> —— 看过项目现状再推荐命令和先后顺序。<code>/pdlc-adopt note</code> 往 <code>CLAUDE.md</code> / <code>AGENTS.md</code> 写一段用法说明，换会话、换工具的 AI 也知道这个项目用 PDLC。</p>
+            </div>
+        </div>
     </div>
 </div>
 
 <div class="about-section">
-    <h2>📦 38 条命令，分三层</h2>
+    <h2>📦 39 条命令，分三层</h2>
     <div class="about-grid">
         <div class="about-card">
-            <h3>第一层 · 入口（3 条）</h3>
-            <p><code>/pdlc-feature</code> · <code>/pdlc-fix</code> · <code>/pdlc-status</code></p>
+            <h3>第一层 · 入口（4 条）</h3>
+            <p><code>/pdlc-feature</code> · <code>/pdlc-fix</code> · <code>/pdlc-status</code> · <code>/pdlc-help</code></p>
             <p style="opacity: 0.75; font-size: 0.9em;">一句话 prompt 驱动整条链路。</p>
         </div>
         <div class="about-card">
@@ -117,12 +149,12 @@ description: PDLC —— 给 Claude Code 加上"产品开发生命周期"工作�
         </div>
         <div class="about-card">
             <h3>第三层 · 工具（24 条）</h3>
-            <p>测试地基 / 质量闸门 / UI 设计 / 数据库设计 / 架构 / 安全 / 性能 / 代码脚手架 / 添加服务 / 添加应用 / i18n / 迁移 / changelog / bootstrap / adopt / onboard / 自主收敛循环 / 状态栏配置 / 功能关系链 / 规范管理 / 等等</p>
+            <p>测试地基 / 质量闸门 / UI 设计 / 数据库设计与迁移 / 架构 / 安全 / 性能（慢查询、EXPLAIN、锁诊断）/ 代码脚手架 / 添加服务 / 添加应用 / i18n / changelog / bootstrap / adopt（含项目 AI 说明）/ onboard / 自主收敛循环 / 设置（状态栏、护栏）/ 功能关系链 / 规范管理 / 等等</p>
             <p style="opacity: 0.75; font-size: 0.9em;">需要时显式调用的专项阶段。</p>
         </div>
         <div class="about-card">
             <h3>分发形式</h3>
-            <p>作为标准的 <strong>Claude Code plugin</strong> 发布。安装后位于 <code>~/.claude/plugins/pdlc/</code>。</p>
+            <p>作为标准的 <strong>Claude Code plugin</strong> 发布，安装后位于 <code>~/.claude/plugins/pdlc/</code>。其它工具用 <code>npx skills add kanfu-panda/pdlc-skills</code> 装上 37 个 skill。</p>
             <p style="opacity: 0.75; font-size: 0.9em;">MIT 开源，GitHub 仓库公开。</p>
         </div>
     </div>
@@ -161,7 +193,7 @@ claude plugin list | grep pdlc
 # 预期：pdlc@pdlc-skills  Version: {{ page.release.version }}  Status: ✔ enabled
 ```
 
-重启 Claude Code 会话后，在输入框敲 `/` 然后开始打 `pdlc-`，autocomplete 会列出全部 38 条子命令。
+重启 Claude Code 会话后，在输入框敲 `/` 然后开始打 `pdlc-`，autocomplete 会列出全部 39 条子命令。
 
 ## 🧪 三步快速上手
 
@@ -177,7 +209,7 @@ curl -fsSL https://raw.githubusercontent.com/kanfu-panda/pdlc-skills/main/instal
 /pdlc-fix 翻页在空列表上崩溃
 ```
 
-任何时候用 `/pdlc-status` 查进度。
+任何时候用 `/pdlc-status` 查进度；拿不准该用哪个命令，就用 `/pdlc-help <一句话说想做什么>`。
 
 ## 🛡️ Iron Law（铁律）
 
@@ -196,14 +228,16 @@ curl -fsSL https://raw.githubusercontent.com/kanfu-panda/pdlc-skills/main/instal
 
 ```
 docs/00_standards/coding/                          # 编码规范（只读）
+docs/00_standards/test-commands.yml                # 测试 / 覆盖率 / lint 命令，过没过以退出码为准
 docs/01_requirements/prd/                          # PRD
 docs/02_design/{api,database,architecture,ui-ux}/  # 技术设计
 docs/03_development/                               # 开发者手册
 docs/04_testing/{unit-tests,e2e-tests,defects,...} # 测试 & 缺陷
 docs/05_deployment/                                # 部署文档
 docs/06_tasks/                                     # 阶段内任务跟踪
-docs/07_reviews/{doc,code,design,retro}/           # 评审记录
+docs/07_reviews/{doc,code,design,retro,quality}/   # 评审记录与质量报告
 docs/.pdlc-state/<feature-id>.json                 # 每功能一份状态机
+CLAUDE.md / AGENTS.md                              # 本项目的 PDLC 用法说明段（/pdlc-adopt note 写入，可选）
 ```
 
 <h2 id="posts">📚 相关文章</h2>
@@ -219,7 +253,10 @@ MIT。用、改、发都行。源码、issue、完整文档：**[github.com/kanf
 ## ❓ 常见问题
 
 **Q：不用 Claude Code 能用吗？**
-PDLC 在 Claude Code 上支持最完整 —— 完整插件，含状态栏与自主收敛循环。从 v1.5 起，同一份单一源 SKILL 正文经构建期适配器也投影到 **Codex**（原生 skill，按 description 触发）；另有平台中立的[方法论文档](https://github.com/kanfu-panda/pdlc-skills/blob/main/docs/pdlc-methodology.md)，让你用自然语言在任意 AI 编程工具里驱动 PDLC。每功能状态机（`docs/.pdlc-state/`）可跨工具延续。v1.5.2 起，外部 Runbook 驱动（`adapters/codex-loop-run.sh`）甚至能在 Codex 上跑自主的 `tdd → implement → review` 收敛循环（发布仍是人工闸门），且已在真机过状态完整性准入闸。v1.7 起，`bash install.sh --target agents` 会装一份符合 [Agent Skills 开放标准](https://agentskills.io/specification)的投影，Copilot、Gemini CLI、OpenCode 等都能加载。端到端验证过的是 Claude Code 与 Codex；Copilot 能加载、能跑单个阶段，但没通过自主循环的状态完整性准入闸。
+PDLC 在 Claude Code 上支持最完整 —— 完整插件，含状态栏与自主收敛循环。其它工具走 [Agent Skills 开放标准](https://agentskills.io/specification)：`npx skills add kanfu-panda/pdlc-skills` 交互选择装进 Codex、Copilot、Cursor、Gemini CLI 等，或用 `install.sh --target agents | codex` 装一份通过官方校验器的投影。端到端验证过的有 Claude Code、Codex、GitHub Copilot CLI 和 Grok CLI，后三个都在真机上通过了状态完整性准入闸（故意造一个红灯测试，看 checks 是否来自真实退出码）；Codex 上还能用 `adapters/codex-loop-run.sh` 跑自主的 `tdd → implement → review` 收敛循环，发布仍是人工闸门。每功能状态机（`docs/.pdlc-state/`）可跨工具延续。没有斜杠命令的工具里，用自然语言说 `按 pdlc-feature 做：<需求>` 即可；平台中立的[方法论文档](https://github.com/kanfu-panda/pdlc-skills/blob/main/docs/pdlc-methodology.md)也可以放进项目规则。
+
+**Q：支持哪些数据库和语言？**
+不绑定数据库或 ORM。慢查询、EXPLAIN 和锁诊断脚本读 MySQL、MariaDB、PostgreSQL 的原生输出，只读、不连库；SQL 条数断言用项目自己的手段取数——Hibernate Statistics、datasource-proxy、Django `assertNumQueries`、SQLAlchemy 事件、sqlx tracing、语句日志都行。测试、覆盖率、lint 命令写在 `docs/00_standards/test-commands.yml` 里，Java、Python、Go、Rust、Node 都照这一份跑，`/pdlc-test-setup` 会先真跑一遍再写进去。
 
 **Q：会不打招呼就改我代码吗？**
 产出产物的阶段确实会写文件（到 `docs/` 和你的代码库）。每个阶段都会跑自检并在交接前显式提示。Claude Code 自带的权限确认提示也照常生效。

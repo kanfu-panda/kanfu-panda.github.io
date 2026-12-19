@@ -18,7 +18,7 @@ description: 個人プロジェクトとオープンソース貢献 —— aitm 
 
 ## PDLC
 - **技術スタック**：Claude Code プラグイン（Bash + Markdown テンプレート）、MIT ライセンス
-- **概要**：AI による開発を「ソフトな慣習」から「ハードな契約」へ格上げする Claude Code プラグイン。38 個の標準化ステージがスラッシュコマンドとして公開、成果物は `docs/` 配下に保存、機能ごとに状態マシン、テストファースト（TDD レッドライトゲート）、自動修復は 1 回のみ。
+- **概要**：AI による開発を「ソフトな慣習」から「ハードな契約」へ格上げする Claude Code プラグイン。39 個の標準化ステージがスラッシュコマンドとして公開、成果物は `docs/` 配下に保存、機能ごとに状態マシン、テストファースト（TDD レッドライトゲート）、自動修復は 1 回のみ。
 - **詳細**：[PDLC 製品ページ](/ja/pdlc/) · [GitHub](https://github.com/kanfu-panda/pdlc-skills)
 - **関連記事**：{% include project-posts.html project="pdlc" mode="count" %}
 
