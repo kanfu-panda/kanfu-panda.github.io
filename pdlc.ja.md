@@ -6,15 +6,15 @@ lang: ja
 wide: true
 release:
   repo: kanfu-panda/pdlc-skills
-  version: 1.7.0
-description: PDLC — Claude Code に「製品開発ライフサイクル」ワークフローを追加するオープンソースプラグイン。38 個の標準化されたステージ、状態マシン、テストファースト強制、ステージ自己チェック、自動修復は1回まで。「ソフトな慣習」を「ハードな契約」へ。MIT ライセンス。
+  version: 1.7.34
+description: PDLC — AI コーディングエージェントに「証拠」を出させるオープンソースの Claude Code プラグイン。39 個のコマンドで PRD → 設計 → TDD → 実装 → レビュー → リリースを進め、各ステップの合否は AI の「できました」ではなくテストコマンドの終了コードで決まる。遅い SQL・EXPLAIN・デッドロックの診断と品質レポートも。Codex・Copilot・Cursor にも導入可能。MIT ライセンス。
 ---
 
 <div class="hero-section">
     <div class="hero-content">
         <h1>PDLC</h1>
         <p><strong>Claude Code</strong> に「製品開発ライフサイクル」ワークフローを追加するオープンソースプラグイン。</p>
-        <p>38 個の標準化されたステージがすべてスラッシュコマンドとして公開。すべての成果物がディスクに保存され、すべてのステージが状態マシンを更新し、実装前に失敗するテストが必要。「ソフトな慣習」を「ハードな契約」へ。</p>
+        <p>39 個の標準化されたステージがすべてスラッシュコマンドとして公開。すべての成果物がディスクに保存され、すべてのステージが状態マシンを更新し、実装前に失敗するテストが必要——テストが通ったかどうかは AI の自己申告ではなく終了コードで判定。「ソフトな慣習」を「ハードな契約」へ。</p>
         <div class="hero-links">
             <a href="https://github.com/kanfu-panda/pdlc-skills" class="cta-button">GitHub で見る →</a>
             <a href="#install" class="github-link">インストール</a>
@@ -60,6 +60,14 @@ description: PDLC — Claude Code に「製品開発ライフサイクル」ワ�
             <p><code>/pdlc-test-setup</code> は各テストコマンドを<strong>実際に実行して確認してから</strong>設定に書き込みます。通らないものは空欄にし補い方を明記——検証していないコマンドは決して書きません（誤ったコマンド 1 本が下流すべてのステージの判定を汚染するため）。<code>/pdlc-quality</code> はそれを基に品質レポートを生成し、依存ゼロでダブルクリックで開ける HTML（印刷・署名可）も出力します。</p>
         </div>
         <div class="about-card">
+            <h3>🧾 合否は終了コードで決まる</h3>
+            <p>各ステージの最後に、同梱の進行スクリプトが自らテスト・カバレッジ・lint を実行し、実際の終了コードを状態マシンに書き込みます。チェックが赤なら進みません。TDD で書いたテストを実装段階で書き換えた場合も進みません。AI の「全部通りました」は数えません。</p>
+        </div>
+        <div class="about-card">
+            <h3>🐢 パフォーマンスとデータベース</h3>
+            <p>TDD が一覧・一括処理に SQL 発行回数のアサーションを書くので、N+1 はテストを赤にします。スロークエリログは総時間で Top N に整理。EXPLAIN はフルスキャン、インデックスのない結合列、ファンアウト、列への関数適用、深い OFFSET を指摘。デッドロックログからは双方の SQL とロックを列挙し、マイグレーションは安全チェックリストと 1 件ずつ照合。MySQL・MariaDB・PostgreSQL 共通、読み取り専用で DB には接続しません。</p>
+        </div>
+        <div class="about-card">
             <h3>🌐 Claude Code 以外のツールでも</h3>
             <p>Claude Code で最も完全にサポート（プラグイン + ステータスバー + Loop エンジン）。同じ単一ソースの SKILL 本文は <strong>Codex</strong> にネイティブ skill として投影されるほか、<strong>Agent Skills オープン標準</strong>向けにも投影され、Copilot・Gemini CLI・OpenCode などから読み込めます——機能ごとの状態マシンはツール間で引き継がれます。</p>
         </div>
@@ -90,7 +98,7 @@ description: PDLC — Claude Code に「製品開発ライフサイクル」ワ�
         <div class="post-card">
             <div class="post-content">
                 <h3>レガシープロジェクトを取り込む</h3>
-                <p class="post-excerpt"><code>/pdlc-adopt</code> が既存コードベースを調査、欠けている標準と設計ドキュメントを補完、PDLC のディレクトリ構造をブートストラップ — コードは書き換えません。</p>
+                <p class="post-excerpt"><code>/pdlc-adopt scan</code> でまずヘルスチェックレポート（文字列連結の SQL、ハードコードされたパスワードなど、ファイルと行番号付き）を出し、<code>init</code> でベースライン文書を逆生成して PDLC のディレクトリ構成を整えます —— コードには手を加えません。</p>
             </div>
         </div>
         <div class="post-card">
@@ -99,15 +107,39 @@ description: PDLC — Claude Code に「製品開発ライフサイクル」ワ�
                 <p class="post-excerpt"><code>/pdlc-retro</code> が今期と過去の状態マシンデータを比較 — 「レビュー通過率の低下」「今期は TDD レッドライトがスキップされた」などのトレンドが浮き彫りに。</p>
             </div>
         </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>API や SQL が遅い</h3>
+                <p class="post-excerpt"><code>/pdlc-perf 注文検索の P95 を 50ms 以下に</code> —— まずベースラインを測り、1 項目ずつ変えて同じコマンドで再計測。EXPLAIN の指摘には MySQL と PostgreSQL それぞれの直し方が付き、レポートには改善前後の実測値が残ります。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>ときどきタイムアウト、ログにデッドロック</h3>
+                <p class="post-excerpt"><code>/pdlc-adopt scan --locks innodb-status.txt</code> —— デッドロック双方の SQL とロック、長時間トランザクション、ロック待ちを列挙し、原因が読み取れれば直し方も示します。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>リリース前の品質確認、そしてリリース</h3>
+                <p class="post-excerpt"><code>/pdlc-quality</code> はカバレッジ・コアフロー E2E・lint・性能予算の合否表を出し、<code>/pdlc-ship</code> はレビュー済みの機能をまとめて CHANGELOG とリリースノートを書きます。タグを打つかどうかは人が判断します。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>どのコマンドを使えばいいかわからない</h3>
+                <p class="post-excerpt"><code>/pdlc-help ときどき API がタイムアウトする</code> —— プロジェクトの現状を見てから、使うコマンドと順番を提案します。<code>/pdlc-adopt note</code> は <code>CLAUDE.md</code> / <code>AGENTS.md</code> に短い使い方メモを書き込み、新しいセッションや別のツールの AI にも、このプロジェクトが PDLC を使っていることを伝えます。</p>
+            </div>
+        </div>
     </div>
 </div>
 
 <div class="about-section">
-    <h2>📦 38 個のコマンド、3 層構成</h2>
+    <h2>📦 39 個のコマンド、3 層構成</h2>
     <div class="about-grid">
         <div class="about-card">
-            <h3>第 1 層 · エントリポイント（3）</h3>
-            <p><code>/pdlc-feature</code> · <code>/pdlc-fix</code> · <code>/pdlc-status</code></p>
+            <h3>第 1 層 · エントリポイント（4）</h3>
+            <p><code>/pdlc-feature</code> · <code>/pdlc-fix</code> · <code>/pdlc-status</code> · <code>/pdlc-help</code></p>
             <p style="opacity: 0.75; font-size: 0.9em;">一文のプロンプトがチェーン全体を駆動。</p>
         </div>
         <div class="about-card">
@@ -117,12 +149,12 @@ description: PDLC — Claude Code に「製品開発ライフサイクル」ワ�
         </div>
         <div class="about-card">
             <h3>第 3 層 · ツール（24）</h3>
-            <p>テスト基盤 / 品質ゲート / UI 設計 / DB 設計 / アーキ / セキュリティ / 性能 / コード生成 / サービス追加 / アプリ追加 / i18n / マイグレーション / changelog / bootstrap / adopt / onboard / 自律収束ループ / ステータスバー設定 / 機能リレーション / 標準管理 / 等</p>
+            <p>テスト基盤 / 品質ゲート / UI 設計 / DB 設計とマイグレーション / アーキ / セキュリティ / 性能（スロークエリ・EXPLAIN・ロック診断）/ コード生成 / サービス追加 / アプリ追加 / i18n / changelog / bootstrap / adopt（プロジェクト向け AI メモを含む）/ onboard / 自律収束ループ / 設定（ステータスバー・ガード）/ 機能リレーション / 標準管理 / 等</p>
             <p style="opacity: 0.75; font-size: 0.9em;">必要に応じて明示的に呼び出す専門ステージ。</p>
         </div>
         <div class="about-card">
             <h3>配布形式</h3>
-            <p>標準的な <strong>Claude Code プラグイン</strong> として配布。インストール後は <code>~/.claude/plugins/pdlc/</code>。</p>
+            <p>標準的な <strong>Claude Code プラグイン</strong> として配布。インストール後は <code>~/.claude/plugins/pdlc/</code>。ほかのツールには <code>npx skills add kanfu-panda/pdlc-skills</code> で 37 個の skill を導入できます。</p>
             <p style="opacity: 0.75; font-size: 0.9em;">MIT ライセンス、GitHub 公開。</p>
         </div>
     </div>
@@ -161,7 +193,7 @@ claude plugin list | grep pdlc
 # 期待値: pdlc@pdlc-skills  Version: {{ page.release.version }}  Status: ✔ enabled
 ```
 
-Claude Code セッションを再起動後、入力欄で `/` を入力し `pdlc-` と打ち始めれば、autocomplete に 38 個のサブコマンドすべてが表示されます。
+Claude Code セッションを再起動後、入力欄で `/` を入力し `pdlc-` と打ち始めれば、autocomplete に 39 個のサブコマンドすべてが表示されます。
 
 ## 🧪 3 ステップで始める
 
@@ -177,7 +209,7 @@ curl -fsSL https://raw.githubusercontent.com/kanfu-panda/pdlc-skills/main/instal
 /pdlc-fix 空リストでのページネーションクラッシュ
 ```
 
-進捗確認はいつでも `/pdlc-status`。
+進捗確認はいつでも `/pdlc-status`。どのコマンドを使うか迷ったら `/pdlc-help <やりたいことを一文で>`。
 
 ## 🛡️ Iron Law（鉄則）
 
@@ -196,14 +228,16 @@ curl -fsSL https://raw.githubusercontent.com/kanfu-panda/pdlc-skills/main/instal
 
 ```
 docs/00_standards/coding/                          # コーディング規約（読み取り専用）
+docs/00_standards/test-commands.yml                # テスト / カバレッジ / lint コマンド（合否は終了コード）
 docs/01_requirements/prd/                          # PRD
 docs/02_design/{api,database,architecture,ui-ux}/  # 技術設計
 docs/03_development/                               # 開発者マニュアル
 docs/04_testing/{unit-tests,e2e-tests,defects,...} # テスト & 欠陥
 docs/05_deployment/                                # デプロイドキュメント
 docs/06_tasks/                                     # ステージ内タスク追跡
-docs/07_reviews/{doc,code,design,retro}/           # レビュー記録
+docs/07_reviews/{doc,code,design,retro,quality}/   # レビュー記録と品質レポート
 docs/.pdlc-state/<feature-id>.json                 # 機能ごとの状態マシン
+CLAUDE.md / AGENTS.md                              # プロジェクト向け PDLC 使い方メモ（/pdlc-adopt note、任意）
 ```
 
 <h2 id="posts">📚 関連記事</h2>
@@ -219,7 +253,10 @@ MIT。使用、フォーク、リリース、すべて自由。ソースコー�
 ## ❓ よくある質問
 
 **Q: Claude Code 以外でも使えますか？**
-PDLC は Claude Code で最も深く・完全にサポートされます — ステータスバーと自律収束ループを備えた完全なプラグイン。v1.5 以降、同じ単一ソースの SKILL 本文はビルド時アダプターで **Codex**（ネイティブ skill、description トリガー）にも投影され、プラットフォーム中立の[方法論ドキュメント](https://github.com/kanfu-panda/pdlc-skills/blob/main/docs/pdlc-methodology.md)で任意の AI コーディングツール上で自然言語から PDLC を駆動できます。機能ごとの状態マシン（`docs/.pdlc-state/`）はツール間で引き継がれます。v1.5.2 以降、外部 Runbook ドライバー（`adapters/codex-loop-run.sh`）が Codex 上で自律的な `tdd → implement → review` 収束ループも実行できます（リリースは人間のゲート）。状態整合性の受け入れゲートを実機でクリア済みです。v1.7 以降は `bash install.sh --target agents` で [Agent Skills オープン標準](https://agentskills.io/specification)準拠の投影をインストールでき、Copilot・Gemini CLI・OpenCode などが読み込めます。エンドツーエンドで検証済みなのは Claude Code と Codex です。Copilot は読み込みと単一ステージの実行はできますが、自律ループ向けの状態整合性ゲートは通過していません。
+PDLC は Claude Code で最も完全にサポートされます —— ステータスバーと自律収束ループを備えた完全なプラグイン。ほかのツールは [Agent Skills オープン標準](https://agentskills.io/specification) 経由で使えます：`npx skills add kanfu-panda/pdlc-skills` で Codex・Copilot・Cursor・Gemini CLI などを選んで導入するか、`install.sh --target agents | codex` で公式バリデーターを通過した投影版を導入します。エンドツーエンドで検証済みなのは Claude Code・Codex・GitHub Copilot CLI・Grok CLI で、後の 3 つは実機で状態整合性の受け入れゲート（わざと赤いテストを用意し、checks が実際の終了コードから来ているかを確かめる）を通過しています。Codex では `adapters/codex-loop-run.sh` で自律的な `tdd → implement → review` 収束ループも回せます（リリースは引き続き人のゲート）。機能ごとの状態マシン（`docs/.pdlc-state/`）はツールをまたいで引き継げます。スラッシュコマンドのないツールでは `pdlc-feature で進めて：<要件>` と自然言語で頼めば十分です。プラットフォーム中立の[方法論ドキュメント](https://github.com/kanfu-panda/pdlc-skills/blob/main/docs/pdlc-methodology.md)をプロジェクトのルールに入れておくこともできます。
+
+**Q: どのデータベースと言語に対応していますか？**
+特定のデータベースや ORM には縛られません。スロークエリ・EXPLAIN・ロック診断のスクリプトは MySQL・MariaDB・PostgreSQL のネイティブ出力を読み、読み取り専用で DB には接続しません。SQL 発行回数のアサーションはプロジェクト側の手段で数えます——Hibernate Statistics、datasource-proxy、Django の `assertNumQueries`、SQLAlchemy のイベント、sqlx の tracing、ステートメントログのどれでも構いません。テスト・カバレッジ・lint のコマンドは `docs/00_standards/test-commands.yml` に書くので、Java・Python・Go・Rust・Node のどれもこの 1 ファイルで動きます。`/pdlc-test-setup` は各コマンドを実際に一度走らせてから書き込みます。
 
 **Q: 確認なしにコードを変更しますか？**
 成果物を生成するステージは確かにファイルを書き込みます（`docs/` 配下と実装時はコードベース）。各ステージはセルフチェックを実行し、次に進む前に明示的にハンドオフを通知します。Claude Code 自体の権限確認プロンプトも通常通り機能します。

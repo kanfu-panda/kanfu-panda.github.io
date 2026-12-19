@@ -18,7 +18,7 @@ description: 个人项目与开源贡献清单 —— aitm 桌面终端、PDLC C
 
 ## PDLC
 - **技术栈**：Claude Code plugin（Bash + Markdown 模板），MIT 协议
-- **描述**：把 AI 辅助开发从"软规范"升级为"硬契约"的 Claude Code 插件。38 个标准化阶段作为斜杠命令暴露、产物落盘到 `docs/`、每功能一份状态机、测试先行（TDD 红灯门禁）、自动修复仅一轮。
+- **描述**：把 AI 辅助开发从"软规范"升级为"硬契约"的 Claude Code 插件。39 个标准化阶段作为斜杠命令暴露、产物落盘到 `docs/`、每功能一份状态机、测试先行（TDD 红灯门禁）、自动修复仅一轮。
 - **了解更多**：[PDLC 产品页](/pdlc/) · [GitHub](https://github.com/kanfu-panda/pdlc-skills)
 - **相关文章**：{% include project-posts.html project="pdlc" mode="count" %}
 

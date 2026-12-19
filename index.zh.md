@@ -64,7 +64,7 @@ description: 一个热爱技术的开发者的个人博客 —— 记录写代�
             </div>
             <div class="about-card">
                 <h3><a href="/zh/pdlc/">PDLC</a></h3>
-                <p>Claude Code 插件 —— 38 个标准化开发生命周期阶段，全部以斜杠命令暴露。硬契约、状态机、测试先行。</p>
+                <p>Claude Code 插件 —— 39 个标准化开发生命周期阶段，全部以斜杠命令暴露。硬契约、状态机、测试先行。</p>
                 <p style="margin-top: 0.5rem; font-size: 0.85em;">
                     <a href="/zh/pdlc/">产品页</a> · <a href="https://github.com/kanfu-panda/pdlc-skills">GitHub</a>
                 </p>

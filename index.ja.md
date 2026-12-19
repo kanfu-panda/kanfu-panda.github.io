@@ -64,7 +64,7 @@ description: テクノロジー好き開発者の個人ブログ —— コー�
             </div>
             <div class="about-card">
                 <h3><a href="/ja/pdlc/">PDLC</a></h3>
-                <p>Claude Code プラグイン —— 38 個の標準化された開発ライフサイクルのステージをスラッシュコマンドとして公開。ハードな契約、状態マシン、テストファースト。</p>
+                <p>Claude Code プラグイン —— 39 個の標準化された開発ライフサイクルのステージをスラッシュコマンドとして公開。ハードな契約、状態マシン、テストファースト。</p>
                 <p style="margin-top: 0.5rem; font-size: 0.85em;">
                     <a href="/ja/pdlc/">製品ページ</a> · <a href="https://github.com/kanfu-panda/pdlc-skills">GitHub</a>
                 </p>

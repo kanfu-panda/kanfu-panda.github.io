@@ -66,7 +66,7 @@ description: A developer who loves technology — notes on coding, tools, and th
             </div>
             <div class="about-card">
                 <h3><a href="/pdlc/">PDLC</a></h3>
-                <p>Claude Code plugin — 38 standardized dev lifecycle stages as slash commands. Hard contracts, state machine, TDD-first.</p>
+                <p>Claude Code plugin — 39 standardized dev lifecycle stages as slash commands. Hard contracts, state machine, TDD-first.</p>
                 <p style="margin-top: 0.5rem; font-size: 0.85em;">
                     <a href="/pdlc/">Product page</a> · <a href="https://github.com/kanfu-panda/pdlc-skills">GitHub</a>
                 </p>
