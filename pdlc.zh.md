@@ -6,7 +6,7 @@ lang: zh
 wide: true
 release:
   repo: kanfu-panda/pdlc-skills
-  version: 1.7.34
+  version: 1.7.54
 description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code 插件：39 条命令覆盖 PRD → 设计 → TDD → 实现 → 评审 → 发布，每一步过没过看测试命令的退出码，不信 AI 说"做好了"。另有慢 SQL、EXPLAIN、死锁诊断与质量报告；Codex、Copilot、Cursor 等也能装。MIT 开源。
 ---
 
@@ -65,7 +65,7 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         </div>
         <div class="about-card">
             <h3>🐢 性能与数据库</h3>
-            <p>TDD 为列表、批量接口写 SQL 条数断言，N+1 会让测试变红；慢查询日志按总耗时排出 Top N；EXPLAIN 点名全表扫描、关联列缺索引、扇出、列上套函数、深分页；死锁日志列出双方的语句与锁；迁移逐条对照安全清单。MySQL、MariaDB、PostgreSQL 通用，只读、不连库。</p>
+            <p>TDD 为列表、批量接口写 SQL 条数断言，N+1 会让测试变红；应用自己的 SQL 日志（MyBatis、Hibernate、Django、GORM 等）也能拿来找 N+1；慢查询按总耗时排出 Top N，没有慢日志就用数据库自带的语句统计；EXPLAIN 点名全表扫描、关联列缺索引、扇出、列上套函数、深分页；死锁日志列出双方的语句与锁；重复、长期没用到的索引点名列出；迁移逐条对照安全清单。MySQL、MariaDB、PostgreSQL 通用，只读、不连库。</p>
         </div>
         <div class="about-card">
             <h3>🌐 不止 Claude Code 一个工具</h3>
@@ -80,19 +80,19 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         <div class="post-card">
             <div class="post-content">
                 <h3>端到端做一个新功能</h3>
-                <p class="post-excerpt"><code>/pdlc-feature 给用户登录加手机号验证</code> —— PDLC 串完 PRD → 设计 → TDD → 实现 → 评审 → 发布，每个阶段都把产物落盘。</p>
+                <p class="post-excerpt"><code>/pdlc-feature 给用户登录加手机号验证</code> —— PDLC 串完 PRD → 设计 → TDD → 实现 → 评审，每个阶段都把产物落盘，做完提示你用 <code>/pdlc-ship</code> 发布。小功能加 <code>--lite</code>，跳过 PRD 评审和技术设计。</p>
             </div>
         </div>
         <div class="post-card">
             <div class="post-content">
                 <h3>修 bug 留下完整审计</h3>
-                <p class="post-excerpt"><code>/pdlc-fix 翻页在空列表上崩溃</code> —— 定位、复现、修、测、文档。<code>docs/04_testing/defects/</code> 下的缺陷记录比对话长存。</p>
+                <p class="post-excerpt"><code>/pdlc-fix 翻页在空列表上崩溃</code> —— 定位、复现、修、测、文档。<code>docs/04_testing/defects/</code> 下的缺陷记录比对话长存。也可以直接贴线上报错堆栈或给日志路径，它会找到根因异常，定位到项目里最先该看的那一行（Java / Kotlin、Python、Go、Rust、Node.js）。</p>
             </div>
         </div>
         <div class="post-card">
             <div class="post-content">
                 <h3>一眼看每个功能在哪个阶段</h3>
-                <p class="post-excerpt"><code>/pdlc-status</code> 读所有状态机文件，一屏告诉你：哪些功能在 PRD、哪些在 TDD 红灯、哪些可以发布。</p>
+                <p class="post-excerpt"><code>/pdlc-status</code> 读所有状态机文件，一屏告诉你：哪些功能在 PRD、哪些在 TDD 红灯、哪些可以发布。加 <code>--branches</code> 汇总同事在其它分支上的进度，同一功能被两头推进了会提前标出来。</p>
             </div>
         </div>
         <div class="post-card">
@@ -105,6 +105,18 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
             <div class="post-content">
                 <h3>带趋势的迭代复盘</h3>
                 <p class="post-excerpt"><code>/pdlc-retro</code> 把本期与历史状态机里的数据对比 —— "评审通过率下降"、"这一期 TDD 红灯被跳过"等趋势直接浮现。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>重构老代码不心虚</h3>
+                <p class="post-excerpt"><code>/pdlc-refactor 拆分订单服务</code> —— 动手前先给测试和检查配置留底，收尾时重跑检查并比对；原有测试被改过就不推进，除非你同意。单测是红的要先修绿，没有测试要先补上。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>测试全绿，也查得出隐患</h3>
+                <p class="post-excerpt"><code>/pdlc-review</code> 拿改动的接口和线上版本逐项比，点名会弄坏旧调用方的变更；再查超时、重试、幂等、事务边界和拼接 SQL，涉及钱、库存、券的写入口没有幂等不放行。</p>
             </div>
         </div>
         <div class="post-card">
@@ -122,7 +134,7 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         <div class="post-card">
             <div class="post-content">
                 <h3>上线前把关，然后发版</h3>
-                <p class="post-excerpt"><code>/pdlc-quality</code> 出覆盖率、核心流程 E2E、lint、性能预算的红绿表；<code>/pdlc-ship</code> 收齐评审通过的功能，写 CHANGELOG 和发布说明，打 tag 由人确认。</p>
+                <p class="post-excerpt"><code>/pdlc-quality</code> 出覆盖率、核心流程 E2E、lint、性能预算的红绿表；<code>/pdlc-ship</code> 收齐评审通过的功能，写 CHANGELOG 和发布说明，打 tag 由人确认。用团队自己的流程发版的，<code>--record &lt;版本号&gt;</code> 只把功能登记成已发布。</p>
             </div>
         </div>
         <div class="post-card">
@@ -185,6 +197,15 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
 claude plugin marketplace add kanfu-panda/pdlc-skills
 claude plugin install pdlc@pdlc-skills
 ```
+
+### 升级与依赖
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kanfu-panda/pdlc-skills/main/install.sh \
+  | bash -s -- --upgrade --global
+```
+
+状态推进、EXPLAIN 检查、循环驱动这几个脚本需要 `jq` 1.6 及以上：macOS 用 `brew install jq`，Linux 用 `apt install jq`，Windows 用 `winget install jqlang.jq`（另需 Git for Windows；Windows 兼容目前只做过模拟验证，还没在真机上跑过）。各版本改了什么见 [Releases](https://github.com/kanfu-panda/pdlc-skills/releases)。
 
 ### 验证安装
 
@@ -256,7 +277,7 @@ MIT。用、改、发都行。源码、issue、完整文档：**[github.com/kanf
 PDLC 在 Claude Code 上支持最完整 —— 完整插件，含状态栏与自主收敛循环。其它工具走 [Agent Skills 开放标准](https://agentskills.io/specification)：`npx skills add kanfu-panda/pdlc-skills` 交互选择装进 Codex、Copilot、Cursor、Gemini CLI 等，或用 `install.sh --target agents | codex` 装一份通过官方校验器的投影。端到端验证过的有 Claude Code、Codex、GitHub Copilot CLI 和 Grok CLI，后三个都在真机上通过了状态完整性准入闸（故意造一个红灯测试，看 checks 是否来自真实退出码）；Codex 上还能用 `adapters/codex-loop-run.sh` 跑自主的 `tdd → implement → review` 收敛循环，发布仍是人工闸门。每功能状态机（`docs/.pdlc-state/`）可跨工具延续。没有斜杠命令的工具里，用自然语言说 `按 pdlc-feature 做：<需求>` 即可；平台中立的[方法论文档](https://github.com/kanfu-panda/pdlc-skills/blob/main/docs/pdlc-methodology.md)也可以放进项目规则。
 
 **Q：支持哪些数据库和语言？**
-不绑定数据库或 ORM。慢查询、EXPLAIN 和锁诊断脚本读 MySQL、MariaDB、PostgreSQL 的原生输出，只读、不连库；SQL 条数断言用项目自己的手段取数——Hibernate Statistics、datasource-proxy、Django `assertNumQueries`、SQLAlchemy 事件、sqlx tracing、语句日志都行。测试、覆盖率、lint 命令写在 `docs/00_standards/test-commands.yml` 里，Java、Python、Go、Rust、Node 都照这一份跑，`/pdlc-test-setup` 会先真跑一遍再写进去。
+不绑定数据库或 ORM。慢查询、EXPLAIN、索引和锁诊断脚本读 MySQL、MariaDB、PostgreSQL 的原生输出（PostgreSQL 的 CSV、JSON 日志也认），只读、不连库；SQL 条数断言用项目自己的手段取数——Hibernate Statistics、datasource-proxy、Django `assertNumQueries`、SQLAlchemy 事件、sqlx tracing、语句日志都行。测试、覆盖率、lint 命令写在 `docs/00_standards/test-commands.yml` 里，Java、Python、Go、Rust、Node 都照这一份跑，`/pdlc-test-setup` 会先真跑一遍再写进去。
 
 **Q：会不打招呼就改我代码吗？**
 产出产物的阶段确实会写文件（到 `docs/` 和你的代码库）。每个阶段都会跑自检并在交接前显式提示。Claude Code 自带的权限确认提示也照常生效。
