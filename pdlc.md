@@ -6,7 +6,7 @@ lang: en
 wide: true
 release:
   repo: kanfu-panda/pdlc-skills
-  version: 1.7.34
+  version: 1.7.54
 description: PDLC — a Claude Code plugin that makes your AI coding agent prove its work. 39 slash commands from PRD → TDD → review → release, where test exit codes, not the AI saying "done", decide each step. Plus slow-SQL, EXPLAIN and deadlock diagnostics and quality reports; also installs into Codex, Copilot and Cursor. MIT-licensed and open source.
 ---
 
@@ -65,7 +65,7 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         </div>
         <div class="about-card">
             <h3>🐢 Performance and databases</h3>
-            <p>TDD writes query-count assertions for list and batch paths, so an N+1 turns the tests red. Slow logs are ranked into a Top N by total time; EXPLAIN names full scans, join columns without an index, fan-out, functions on a column and deep OFFSET; deadlock logs show both sides' statements and locks; every migration is checked against a safety list. MySQL, MariaDB and PostgreSQL — read-only, no database connection.</p>
+            <p>TDD writes query-count assertions for list and batch paths, so an N+1 turns the tests red. Your app's own SQL log (MyBatis, Hibernate, Django, GORM and others) can be searched for N+1 too. Slow queries are ranked into a Top N by total time, using the database's built-in statement statistics when there is no slow log; EXPLAIN names full scans, join columns without an index, fan-out, functions on a column and deep OFFSET; deadlock logs show both sides' statements and locks; duplicate and long-unused indexes are listed; every migration is checked against a safety list. MySQL, MariaDB and PostgreSQL — read-only, no database connection.</p>
         </div>
         <div class="about-card">
             <h3>🌐 More than one AI tool</h3>
@@ -80,19 +80,19 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         <div class="post-card">
             <div class="post-content">
                 <h3>Ship a feature end-to-end</h3>
-                <p class="post-excerpt"><code>/pdlc-feature add phone-number verification to login</code> — PDLC walks through PRD → Design → TDD → Implement → Review → Ship, persisting every artifact along the way.</p>
+                <p class="post-excerpt"><code>/pdlc-feature add phone-number verification to login</code> — PDLC walks through PRD → Design → TDD → Implement → Review, persisting every artifact along the way, then points you to <code>/pdlc-ship</code> for the release. For small features, <code>--lite</code> skips the PRD review and technical design.</p>
             </div>
         </div>
         <div class="post-card">
             <div class="post-content">
                 <h3>Fix a bug with audit trail</h3>
-                <p class="post-excerpt"><code>/pdlc-fix the pagination crash on empty lists</code> — locate, reproduce, fix, test, document. The defect file in <code>docs/04_testing/defects/</code> outlives the chat session.</p>
+                <p class="post-excerpt"><code>/pdlc-fix the pagination crash on empty lists</code> — locate, reproduce, fix, test, document. The defect file in <code>docs/04_testing/defects/</code> outlives the chat session. You can also paste a production stack trace or give a log path: it finds the root-cause exception and the first line in your project worth looking at (Java / Kotlin, Python, Go, Rust, Node.js).</p>
             </div>
         </div>
         <div class="post-card">
             <div class="post-content">
                 <h3>See where every feature stands</h3>
-                <p class="post-excerpt"><code>/pdlc-status</code> reads every state machine file and shows you at a glance which features are in PRD, which are in TDD red light, which are ready to ship.</p>
+                <p class="post-excerpt"><code>/pdlc-status</code> reads every state machine file and shows you at a glance which features are in PRD, which are in TDD red light, which are ready to ship. Add <code>--branches</code> to see teammates' progress on other branches, with a warning when two branches have both advanced the same feature.</p>
             </div>
         </div>
         <div class="post-card">
@@ -105,6 +105,18 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
             <div class="post-content">
                 <h3>Run a retrospective with trends</h3>
                 <p class="post-excerpt"><code>/pdlc-retro</code> compares the current iteration against past data captured in state machines — surfacing trends like "review pass rate dropped" or "TDD red-light skipped this sprint."</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>Refactor old code with a safety net</h3>
+                <p class="post-excerpt"><code>/pdlc-refactor split the order service</code> — snapshots your tests and check config before touching the code, then re-runs the checks and compares at the end. If existing tests were changed, it doesn't advance unless you approve. Red or missing unit tests have to be sorted out first.</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>Catch what green tests miss</h3>
+                <p class="post-excerpt"><code>/pdlc-review</code> compares changed APIs with the live version and names anything that would break existing callers. It also checks timeouts, retries, idempotency, transaction boundaries and string-built SQL; writes involving money, stock or coupons don't pass without idempotency.</p>
             </div>
         </div>
         <div class="post-card">
@@ -122,7 +134,7 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         <div class="post-card">
             <div class="post-content">
                 <h3>Check quality, then release</h3>
-                <p class="post-excerpt"><code>/pdlc-quality</code> gives a red/green table for coverage, core-flow E2E, lint and performance budgets; <code>/pdlc-ship</code> collects reviewed features and writes the CHANGELOG and release notes, while a human confirms the tag.</p>
+                <p class="post-excerpt"><code>/pdlc-quality</code> gives a red/green table for coverage, core-flow E2E, lint and performance budgets; <code>/pdlc-ship</code> collects reviewed features and writes the CHANGELOG and release notes, while a human confirms the tag. If your team releases through its own process, <code>--record &lt;version&gt;</code> just marks the features as shipped.</p>
             </div>
         </div>
         <div class="post-card">
@@ -185,6 +197,15 @@ If you'd rather use Claude Code's plugin CLI directly:
 claude plugin marketplace add kanfu-panda/pdlc-skills
 claude plugin install pdlc@pdlc-skills
 ```
+
+### Upgrade and requirements
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kanfu-panda/pdlc-skills/main/install.sh \
+  | bash -s -- --upgrade --global
+```
+
+The state-advance, EXPLAIN and loop scripts need `jq` 1.6 or newer: `brew install jq` on macOS, `apt install jq` on Linux, `winget install jqlang.jq` on Windows (which also needs Git for Windows; Windows support has only been tested by simulation, not on a real machine yet). See [Releases](https://github.com/kanfu-panda/pdlc-skills/releases) for what changed in each version.
 
 ### Verify the install
 
@@ -256,7 +277,7 @@ MIT. Use it, fork it, ship it. Source code, issue tracker, and full documentatio
 PDLC has the deepest support on Claude Code — the full plugin with statusline and the autonomous loop engine. Other tools go through the [Agent Skills open standard](https://agentskills.io/specification): `npx skills add kanfu-panda/pdlc-skills` lets you pick Codex, Copilot, Cursor, Gemini CLI and more, or `install.sh --target agents | codex` installs a projection that passes the official validator. Verified end to end: Claude Code, Codex, GitHub Copilot CLI and Grok CLI — the last three passed a state-integrity admission gate on real runs (a deliberately red test, to see whether checks come from real exit codes). On Codex, `adapters/codex-loop-run.sh` also runs the autonomous `tdd → implement → review` loop, with release still a human gate. The per-feature state machine (`docs/.pdlc-state/`) carries over across tools. In tools without slash commands, just say `follow pdlc-feature: <requirement>`; the platform-neutral [methodology doc](https://github.com/kanfu-panda/pdlc-skills/blob/main/docs/pdlc-methodology.md) can also go into your project rules.
 
 **Q: Which databases and languages does it support?**
-It isn't tied to a database or ORM. The slow-query, EXPLAIN and lock scripts read the native output of MySQL, MariaDB and PostgreSQL — read-only, no database connection. Query-count assertions use whatever counter your stack has: Hibernate Statistics, datasource-proxy, Django `assertNumQueries`, SQLAlchemy events, sqlx tracing or the statement log. Test, coverage and lint commands live in `docs/00_standards/test-commands.yml`, so Java, Python, Go, Rust and Node all run from that one file; `/pdlc-test-setup` actually runs each command before writing it there.
+It isn't tied to a database or ORM. The slow-query, EXPLAIN, index and lock scripts read the native output of MySQL, MariaDB and PostgreSQL (including PostgreSQL CSV and JSON logs) — read-only, no database connection. Query-count assertions use whatever counter your stack has: Hibernate Statistics, datasource-proxy, Django `assertNumQueries`, SQLAlchemy events, sqlx tracing or the statement log. Test, coverage and lint commands live in `docs/00_standards/test-commands.yml`, so Java, Python, Go, Rust and Node all run from that one file; `/pdlc-test-setup` actually runs each command before writing it there.
 
 **Q: Will it modify my code without asking?**
 Stages that produce artifacts do write files (under `docs/` and your code base when implementing). Each stage runs a self-check and surfaces a handoff before continuing to the next. Your normal Claude Code permission prompts still apply.
