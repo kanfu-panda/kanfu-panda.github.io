@@ -6,7 +6,7 @@ lang: en
 wide: true
 release:
   repo: kanfu-panda/pdlc-skills
-  version: 1.7.54
+  version: 1.7.61
 description: PDLC — a Claude Code plugin that makes your AI coding agent prove its work. 39 slash commands from PRD → TDD → review → release, where test exit codes, not the AI saying "done", decide each step. Plus slow-SQL, EXPLAIN and deadlock diagnostics and quality reports; also installs into Codex, Copilot and Cursor. MIT-licensed and open source.
 ---
 
@@ -61,7 +61,11 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         </div>
         <div class="about-card">
             <h3>🧾 Exit codes decide</h3>
-            <p>At the end of every stage the bundled advance script runs the tests, coverage and lint itself and writes the real exit codes into the state machine. A red check doesn't advance; neither does an implementation that edited the tests TDD wrote. The AI saying "all green" doesn't count.</p>
+            <p>At the end of every stage the bundled advance script runs the tests, coverage and lint itself and writes the real exit codes into the state machine. A red check doesn't advance; neither does an implementation that edited the tests TDD wrote. When a test check fails, the script reruns it up to twice and names the flaky tests, but a green rerun still doesn't pass. The AI saying "all green" doesn't count.</p>
+        </div>
+        <div class="about-card">
+            <h3>🎯 Every criterion has a test</h3>
+            <p>Each acceptance criterion in the PRD is numbered, and each test says which one it covers. A script checks them one by one: a missing one is named and the feature doesn't advance, and skipped tests don't count. Criteria that can't be automated are marked for manual verification and listed for a human at review and release.</p>
         </div>
         <div class="about-card">
             <h3>🐢 Performance and databases</h3>
@@ -80,7 +84,7 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         <div class="post-card">
             <div class="post-content">
                 <h3>Ship a feature end-to-end</h3>
-                <p class="post-excerpt"><code>/pdlc-feature add phone-number verification to login</code> — PDLC walks through PRD → Design → TDD → Implement → Review, persisting every artifact along the way, then points you to <code>/pdlc-ship</code> for the release. For small features, <code>--lite</code> skips the PRD review and technical design.</p>
+                <p class="post-excerpt"><code>/pdlc-feature add phone-number verification to login</code> — PDLC walks through PRD → Design → TDD → Implement → Review, persisting every artifact along the way, then points you to <code>/pdlc-ship</code> for the release. For small features, <code>--lite</code> skips the PRD review and technical design; when a request is too big, it suggests splitting it into batches first.</p>
             </div>
         </div>
         <div class="post-card">
@@ -97,6 +101,18 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         </div>
         <div class="post-card">
             <div class="post-content">
+                <h3>Requirements change halfway</h3>
+                <p class="post-excerpt"><code>/pdlc-prd &lt;feature-id&gt; --change "discount threshold is now 200"</code> — updates the PRD, lists the affected criteria, design, tests and code, and lets you confirm which stage to redo from. Hand-edited documents don't slip through either: if tests and code haven't caught up, later stages stop.</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>Split the work between people</h3>
+                <p class="post-excerpt"><code>/pdlc-task plan &lt;feature-id&gt;</code> — every implementation and test task states which files it changes, which criteria it covers and what it depends on. Independent tasks never touch the same file, so they can be handed to different people.</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
                 <h3>Adopt a legacy project</h3>
                 <p class="post-excerpt"><code>/pdlc-adopt scan</code> starts with a health report (string-built SQL, hard-coded passwords and the like, with file and line); <code>init</code> then reverse-engineers baseline docs and sets up the PDLC layout — without touching your code.</p>
             </div>
@@ -104,7 +120,7 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         <div class="post-card">
             <div class="post-content">
                 <h3>Run a retrospective with trends</h3>
-                <p class="post-excerpt"><code>/pdlc-retro</code> compares the current iteration against past data captured in state machines — surfacing trends like "review pass rate dropped" or "TDD red-light skipped this sprint."</p>
+                <p class="post-excerpt"><code>/pdlc-retro</code> compares the current iteration against past data captured in state machines — surfacing trends like "review pass rate dropped" or "TDD red-light skipped this sprint." Working time is counted separately from waiting between stages, and the tests that flake most often are listed.</p>
             </div>
         </div>
         <div class="post-card">
@@ -116,7 +132,13 @@ description: PDLC — a Claude Code plugin that makes your AI coding agent prove
         <div class="post-card">
             <div class="post-content">
                 <h3>Catch what green tests miss</h3>
-                <p class="post-excerpt"><code>/pdlc-review</code> compares changed APIs with the live version and names anything that would break existing callers. It also checks timeouts, retries, idempotency, transaction boundaries and string-built SQL; writes involving money, stock or coupons don't pass without idempotency.</p>
+                <p class="post-excerpt"><code>/pdlc-review</code> compares changed APIs with the live version and names anything that would break existing callers. It also checks timeouts, retries, idempotency, transaction boundaries and string-built SQL; writes involving money, stock or coupons don't pass without idempotency. Submit and upload code gets extra checks: retrying before an answer arrives, closing a dialog mid-submit, and how much memory images and archives take once unpacked.</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>A Java service hangs, burns CPU or runs out of memory</h3>
+                <p class="post-excerpt"><code>/pdlc-fix the order service hangs now and then</code> — tells you which files to export, then reads thread dumps, heap histograms and OutOfMemoryError logs to find deadlocks, exhausted connection pools, the lines using the most CPU and objects that keep growing, mapped to your code. Java 8 and later, read-only, no server connection; when the evidence is thin it says it can't tell.</p>
             </div>
         </div>
         <div class="post-card">

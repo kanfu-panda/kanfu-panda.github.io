@@ -6,7 +6,7 @@ lang: zh
 wide: true
 release:
   repo: kanfu-panda/pdlc-skills
-  version: 1.7.54
+  version: 1.7.61
 description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code 插件：39 条命令覆盖 PRD → 设计 → TDD → 实现 → 评审 → 发布，每一步过没过看测试命令的退出码，不信 AI 说"做好了"。另有慢 SQL、EXPLAIN、死锁诊断与质量报告；Codex、Copilot、Cursor 等也能装。MIT 开源。
 ---
 
@@ -61,7 +61,11 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         </div>
         <div class="about-card">
             <h3>🧾 过没过，退出码说了算</h3>
-            <p>每个阶段收尾都由自带的推进脚本亲自跑测试、覆盖率、lint，按真实退出码写进状态机。检查没过就不推进；实现阶段改了 TDD 写好的测试，也不推进。AI 说"全部通过"不算数。</p>
+            <p>每个阶段收尾都由自带的推进脚本亲自跑测试、覆盖率、lint，按真实退出码写进状态机。检查没过就不推进；实现阶段改了 TDD 写好的测试，也不推进。测试没过时脚本会再跑最多两次，点名哪几条测试时好时坏，但重跑变绿也不放行。AI 说"全部通过"不算数。</p>
+        </div>
+        <div class="about-card">
+            <h3>🎯 验收标准逐条对上测试</h3>
+            <p>PRD 里每条验收标准都有编号，测试上方标明验的是哪一条，由脚本逐条核对：漏了的点名、不推进，跳过的测试不算数。确实没法自动测的标成人工验证，评审和发版时单独列出来给人确认。</p>
         </div>
         <div class="about-card">
             <h3>🐢 性能与数据库</h3>
@@ -80,7 +84,7 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         <div class="post-card">
             <div class="post-content">
                 <h3>端到端做一个新功能</h3>
-                <p class="post-excerpt"><code>/pdlc-feature 给用户登录加手机号验证</code> —— PDLC 串完 PRD → 设计 → TDD → 实现 → 评审，每个阶段都把产物落盘，做完提示你用 <code>/pdlc-ship</code> 发布。小功能加 <code>--lite</code>，跳过 PRD 评审和技术设计。</p>
+                <p class="post-excerpt"><code>/pdlc-feature 给用户登录加手机号验证</code> —— PDLC 串完 PRD → 设计 → TDD → 实现 → 评审，每个阶段都把产物落盘，做完提示你用 <code>/pdlc-ship</code> 发布。小功能加 <code>--lite</code>，跳过 PRD 评审和技术设计；需求太大时，先建议分几批做。</p>
             </div>
         </div>
         <div class="post-card">
@@ -97,6 +101,18 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         </div>
         <div class="post-card">
             <div class="post-content">
+                <h3>需求做到一半改了</h3>
+                <p class="post-excerpt"><code>/pdlc-prd &lt;功能ID&gt; --change "满减门槛改成 200"</code> —— 改好 PRD，列出受影响的验收标准、设计、测试和代码，由你确认从哪一步重做。直接手改了文档也不会漏：测试和代码没跟上，后面的阶段会拦下。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>把任务分给几个人做</h3>
+                <p class="post-excerpt"><code>/pdlc-task plan &lt;功能ID&gt;</code> —— 每个实现、测试任务写明改哪些文件、对应哪条验收标准、依赖谁；互不依赖的任务不改同一个文件，方便分头做。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
                 <h3>把老项目接入 PDLC</h3>
                 <p class="post-excerpt"><code>/pdlc-adopt scan</code> 先出一份健康检查报告（SQL 拼接、硬编码密码等，带文件和行号），<code>init</code> 再逆向生成基线文档、搭好 PDLC 目录 —— 不动你的代码。</p>
             </div>
@@ -104,7 +120,7 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         <div class="post-card">
             <div class="post-content">
                 <h3>带趋势的迭代复盘</h3>
-                <p class="post-excerpt"><code>/pdlc-retro</code> 把本期与历史状态机里的数据对比 —— "评审通过率下降"、"这一期 TDD 红灯被跳过"等趋势直接浮现。</p>
+                <p class="post-excerpt"><code>/pdlc-retro</code> 把本期与历史状态机里的数据对比 —— "评审通过率下降"、"这一期 TDD 红灯被跳过"等趋势直接浮现。干活的用时和阶段之间的等待分开算，最常时好时坏的测试也会列出来。</p>
             </div>
         </div>
         <div class="post-card">
@@ -116,7 +132,13 @@ description: PDLC —— 让 AI 编程助手拿出证据的开源 Claude Code �
         <div class="post-card">
             <div class="post-content">
                 <h3>测试全绿，也查得出隐患</h3>
-                <p class="post-excerpt"><code>/pdlc-review</code> 拿改动的接口和线上版本逐项比，点名会弄坏旧调用方的变更；再查超时、重试、幂等、事务边界和拼接 SQL，涉及钱、库存、券的写入口没有幂等不放行。</p>
+                <p class="post-excerpt"><code>/pdlc-review</code> 拿改动的接口和线上版本逐项比，点名会弄坏旧调用方的变更；再查超时、重试、幂等、事务边界和拼接 SQL，涉及钱、库存、券的写入口没有幂等不放行。提交和上传还会多查几处：没等到答复就重试、提交中关掉弹窗、图片和压缩包解开后占多少内存。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>Java 服务卡死、CPU 飙高、内存溢出</h3>
+                <p class="post-excerpt"><code>/pdlc-fix 订单服务偶尔卡死</code> —— 先告诉你该导出哪些文件，再从线程快照、对象统计和内存溢出日志里找出死锁、借光的连接池、最耗 CPU 的代码行和一直在涨的对象，对到项目代码。支持 Java 8 起，只读、不连服务器；证据不够就说无法判定。</p>
             </div>
         </div>
         <div class="post-card">
