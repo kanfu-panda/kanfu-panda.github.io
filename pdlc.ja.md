@@ -6,7 +6,7 @@ lang: ja
 wide: true
 release:
   repo: kanfu-panda/pdlc-skills
-  version: 1.7.54
+  version: 1.7.61
 description: PDLC — AI コーディングエージェントに「証拠」を出させるオープンソースの Claude Code プラグイン。39 個のコマンドで PRD → 設計 → TDD → 実装 → レビュー → リリースを進め、各ステップの合否は AI の「できました」ではなくテストコマンドの終了コードで決まる。遅い SQL・EXPLAIN・デッドロックの診断と品質レポートも。Codex・Copilot・Cursor にも導入可能。MIT ライセンス。
 ---
 
@@ -61,7 +61,11 @@ description: PDLC — AI コーディングエージェントに「証拠」を�
         </div>
         <div class="about-card">
             <h3>🧾 合否は終了コードで決まる</h3>
-            <p>各ステージの最後に、同梱の進行スクリプトが自らテスト・カバレッジ・lint を実行し、実際の終了コードを状態マシンに書き込みます。チェックが赤なら進みません。TDD で書いたテストを実装段階で書き換えた場合も進みません。AI の「全部通りました」は数えません。</p>
+            <p>各ステージの最後に、同梱の進行スクリプトが自らテスト・カバレッジ・lint を実行し、実際の終了コードを状態マシンに書き込みます。チェックが赤なら進みません。TDD で書いたテストを実装段階で書き換えた場合も進みません。テスト系のチェックが通らなければスクリプトが最大 2 回まで再実行し、結果が安定しないテストを名指しします。ただし再実行で緑になっても通過にはしません。AI の「全部通りました」は数えません。</p>
+        </div>
+        <div class="about-card">
+            <h3>🎯 受け入れ基準ごとにテストを確認</h3>
+            <p>PRD の受け入れ基準には 1 件ずつ番号が付き、テストにはどの基準を検証しているかを明記します。スクリプトが 1 件ずつ照合し、漏れがあれば名指しして先へ進めません。スキップされたテストは数えません。自動化できない基準は「人が確認」と印を付け、レビューとリリースの際に一覧で示します。</p>
         </div>
         <div class="about-card">
             <h3>🐢 パフォーマンスとデータベース</h3>
@@ -80,7 +84,7 @@ description: PDLC — AI コーディングエージェントに「証拠」を�
         <div class="post-card">
             <div class="post-content">
                 <h3>機能をエンドツーエンドで実装</h3>
-                <p class="post-excerpt"><code>/pdlc-feature ログインに電話番号認証を追加</code> — PDLC が PRD → 設計 → TDD → 実装 → レビューまでをつなぎ、各ステージで成果物を保存し、最後に <code>/pdlc-ship</code> でのリリースを案内します。小さな機能なら <code>--lite</code> で PRD レビューと技術設計を省けます。</p>
+                <p class="post-excerpt"><code>/pdlc-feature ログインに電話番号認証を追加</code> — PDLC が PRD → 設計 → TDD → 実装 → レビューまでをつなぎ、各ステージで成果物を保存し、最後に <code>/pdlc-ship</code> でのリリースを案内します。小さな機能なら <code>--lite</code> で PRD レビューと技術設計を省けます。要件が大きすぎるときは、先に何回かに分けることを提案します。</p>
             </div>
         </div>
         <div class="post-card">
@@ -97,6 +101,18 @@ description: PDLC — AI コーディングエージェントに「証拠」を�
         </div>
         <div class="post-card">
             <div class="post-content">
+                <h3>途中で要件が変わった</h3>
+                <p class="post-excerpt"><code>/pdlc-prd &lt;feature-id&gt; --change "割引の条件を 200 に変更"</code> —— PRD を更新し、影響を受ける受け入れ基準・設計・テスト・コードを列挙します。どの段階からやり直すかはあなたが確認します。文書を直接書き換えた場合も見逃しません。テストとコードが追いついていなければ、以降のステージで止まります。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>作業を何人かで分担する</h3>
+                <p class="post-excerpt"><code>/pdlc-task plan &lt;feature-id&gt;</code> —— 実装とテストの各タスクに、変更するファイル、対応する受け入れ基準、依存するタスクを明記します。依存関係のないタスクは同じファイルを変更しないので、手分けして進められます。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
                 <h3>レガシープロジェクトを取り込む</h3>
                 <p class="post-excerpt"><code>/pdlc-adopt scan</code> でまずヘルスチェックレポート（文字列連結の SQL、ハードコードされたパスワードなど、ファイルと行番号付き）を出し、<code>init</code> でベースライン文書を逆生成して PDLC のディレクトリ構成を整えます —— コードには手を加えません。</p>
             </div>
@@ -104,7 +120,7 @@ description: PDLC — AI コーディングエージェントに「証拠」を�
         <div class="post-card">
             <div class="post-content">
                 <h3>トレンド付きの振り返り</h3>
-                <p class="post-excerpt"><code>/pdlc-retro</code> が今期と過去の状態マシンデータを比較 — 「レビュー通過率の低下」「今期は TDD レッドライトがスキップされた」などのトレンドが浮き彫りに。</p>
+                <p class="post-excerpt"><code>/pdlc-retro</code> が今期と過去の状態マシンデータを比較 — 「レビュー通過率の低下」「今期は TDD レッドライトがスキップされた」などのトレンドが浮き彫りに。作業時間とステージ間の待ち時間は分けて集計し、結果が安定しないことの多いテストも一覧にします。</p>
             </div>
         </div>
         <div class="post-card">
@@ -116,7 +132,13 @@ description: PDLC — AI コーディングエージェントに「証拠」を�
         <div class="post-card">
             <div class="post-content">
                 <h3>テストが全部通っても見逃さない</h3>
-                <p class="post-excerpt"><code>/pdlc-review</code> は変更した API を本番バージョンと 1 項目ずつ比べ、既存の呼び出し側を壊す変更を指摘します。タイムアウト・リトライ・冪等性・トランザクション境界・文字列連結の SQL も確認し、お金・在庫・クーポンに関わる書き込みは冪等でなければ通しません。</p>
+                <p class="post-excerpt"><code>/pdlc-review</code> は変更した API を本番バージョンと 1 項目ずつ比べ、既存の呼び出し側を壊す変更を指摘します。タイムアウト・リトライ・冪等性・トランザクション境界・文字列連結の SQL も確認し、お金・在庫・クーポンに関わる書き込みは冪等でなければ通しません。送信とアップロードの処理では、応答を待たないリトライ、送信中にダイアログを閉じた場合、画像や圧縮ファイルを展開したときのメモリ使用量も確認します。</p>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-content">
+                <h3>Java サービスの停止・CPU 高騰・メモリ不足</h3>
+                <p class="post-excerpt"><code>/pdlc-fix 注文サービスがときどき固まる</code> —— まず書き出すべきファイルを案内し、スレッドダンプ・ヒープのオブジェクト統計・OutOfMemoryError のログから、デッドロック、枯渇した接続プール、CPU を最も使っている行、増え続けるオブジェクトを見つけて、プロジェクトのコードに対応付けます。Java 8 以降に対応、読み取り専用でサーバーには接続しません。証拠が足りなければ「判定できない」と伝えます。</p>
             </div>
         </div>
         <div class="post-card">
